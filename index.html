@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; media-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b5bffb">
+  <title>loveyou</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="520 句想说给你听的话。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDE0IDEyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1MzJlNTUiIGQ9Ik0yIDBoNHYxaDJWMGg0djFoMXYxaDF2NGgtMXYxaC0xdjFoLTF2MWgtMXYxSDl2MUg4djFINnYtMUg1di0xSDRWOUgzVjhIMlY3SDFWNkgwVjJoMVYxaDFaIi8+CiAgPHBhdGggZmlsbD0iI2U1NDY3NyIgZD0iTTIgMWg0djFoMlYxaDR2MWgxdjRoLTF2MWgtMXYxaC0xdjFIOXYxSDh2MUg2di0xSDVWOUg0VjhIM1Y3SDJWNkgxVjJoMVoiLz4KICA8cGF0aCBmaWxsPSIjZmY4MjliIiBkPSJNMiAxaDR2MWgyVjFoNHY0aC0xdjFoLTF2MUg5djFIOHYxSDVWOEgzVjdIMlY2SDFWMmgxWiIvPgogIDxwYXRoIGZpbGw9IiNmZmYzZTgiIGQ9Ik0zIDJoMnYxSDN2MkgyVjNoMVoiLz4KPC9zdmc+Cg==">
+  <style>* { box-sizing: border-box; }
+:root {
+  --ink:#49345b; --paper:#fffaf4; --accent:#ffabc6; --p:3px;
+  --safe: max(12px, env(safe-area-inset-bottom));
+  --footer: clamp(58px,8vh,72px);
+  --gap:clamp(12px,3.5vh,40px);
+  color:var(--ink); font: 100%/1.45 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+}
+body { margin:0; overflow:hidden; height:100vh; height:100dvh; background:#c3d9ff; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+button { font:inherit; color:inherit; border:0; margin:0; padding:0; background:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible { outline:3px solid #9135d5; outline-offset:3px; }
+[hidden] {display:none!important}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+#sky,#lights,main,#bursts { position:fixed; inset:0; width:100%; height:100%; overflow:hidden; }
+#sky, #sprite, img { image-rendering:pixelated; }
+main {display:flex; flex-direction:column; padding:env(safe-area-inset-top) max(0px,env(safe-area-inset-right)) calc(var(--safe) + var(--gap) * .65) max(0px,env(safe-area-inset-left));}
+#field {position:relative; flex:1; min-height:0; display:grid; place-items:center; isolation:isolate;}
+#stacks,#halo { position:absolute; inset:0; pointer-events:none; }
+#stacks {isolation:isolate;}
+#lights i,#bursts i,#halo i {position:absolute; display:block;}
+#bursts {pointer-events:none}
+.float-heart,.pop-heart,#halo i {background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDE0IDEyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1MzJlNTUiIGQ9Ik0yIDBoNHYxaDJWMGg0djFoMXYxaDF2NGgtMXYxaC0xdjFoLTF2MWgtMXYxSDl2MUg4djFINnYtMUg1di0xSDRWOUgzVjhIMlY3SDFWNkgwVjJoMVYxaDFaIi8+CiAgPHBhdGggZmlsbD0iI2U1NDY3NyIgZD0iTTIgMWg0djFoMlYxaDR2MWgxdjRoLTF2MWgtMXYxaC0xdjFIOXYxSDh2MUg2di0xSDVWOUg0VjhIM1Y3SDJWNkgxVjJoMVoiLz4KICA8cGF0aCBmaWxsPSIjZmY4MjliIiBkPSJNMiAxaDR2MWgyVjFoNHY0aC0xdjFoLTF2MUg5djFIOHYxSDVWOEgzVjdIMlY2SDFWMmgxWiIvPgogIDxwYXRoIGZpbGw9IiNmZmYzZTgiIGQ9Ik0zIDJoMnYxSDN2MkgyVjNoMVoiLz4KPC9zdmc+Cg==") center/contain no-repeat; aspect-ratio:14/12;}
+.float-heart { animation:float ease-in-out infinite alternate; }
+.star,.dot { aspect-ratio:1; background:#fff; animation:twinkle 2.4s ease-in-out infinite alternate; }
+.star { clip-path:polygon(43% 0,57% 0,57% 26%,70% 26%,70% 41%,100% 41%,100% 59%,70% 59%,70% 74%,57% 74%,57% 100%,43% 100%,43% 74%,30% 74%,30% 59%,0 59%,0 41%,30% 41%,30% 26%,43% 26%); }
+#lights .star:nth-child(3n) { background:#fff799; }
+@keyframes twinkle { from{opacity:.45;transform:scale(.7)} 60%,to{opacity:1;transform:scale(1.22)} }
+@keyframes float { from{ transform:translateY(-8px) } to {transform:translateY(14px)} }
+.window, #dock {
+  --p2:calc(2 * var(--p));
+  border:var(--p) solid var(--ink); border-radius:calc(var(--p)*3); background:var(--paper);
+  box-shadow:var(--p) var(--p) 0 0 var(--ink), calc(3 * var(--p)) calc(3 * var(--p)) 0 0 #68438738;
+}
+.window {display:flex; flex-direction:column; overflow:hidden; text-align:left; font-weight:600;}
+.bar {flex:none; display:flex; align-items:center; gap:8px; padding:0 10px; height:34px; background:var(--tint,var(--accent)); border-bottom:2px solid var(--ink); box-shadow:inset 0 3px #ffffff78; font-size:.875rem; letter-spacing:.06em; }
+.bar .close,#dismiss { margin-left:auto; display:grid; place-items:center; }
+.bar .close { width:16px; height:24px; }
+.bar svg { display:block; }
+.note { position:absolute; pointer-events:auto; left:0; top:0; width:var(--w); height:var(--h); --p:2px; background:var(--soft); animation:appear 205ms cubic-bezier(.18,.84,.29,1.16) both; }
+.note .message { display:grid; padding:0 6px; text-align:center; place-items:center; flex:1; width:100%; font-size:var(--text); line-height:1.4; letter-spacing:.015em; text-wrap:balance; }
+.note .message span { display:block; }
+.note .bar {height:var(--bar); gap:7px; padding:0 9px;}
+.note .bar img {width:18px; height:auto;}
+.note.covered { pointer-events:none; }
+.note.covered > * { visibility:hidden; }
+.note.covered { background:var(--tint); box-shadow:2px 2px var(--ink),inset 0 2px #ffffff70; }
+.note.retire {pointer-events:none; animation:leave 300ms ease-in both;}
+@keyframes appear {from{transform:translate(-4px,5px) scale(.88);opacity:.25} to{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes leave {to{transform:translateY(22px) scale(.85);opacity:0}}
+@media (hover:hover) {
+  .note:not(.covered):hover .close {color:#c32f62}
+  #dismiss:hover {background:#fff}
+  #dock button:hover {background:#ffe0ec}
+  #bunny:hover {filter:drop-shadow(0 4px 0 #ffb6d354)}
+}
+#letter {
+  position:relative; width:clamp(328px,29.5vw,456px); z-index:1;
+  --p:3px; border-radius:10px; background:#fffaf5;
+  box-shadow:4px 4px var(--ink), 10px 11px 0 #66477447;
+  animation:envelope .48s cubic-bezier(.25,1.55,.35,1) both;
+}
+@keyframes envelope {from{opacity:0;transform:translateY(14px) scale(.75)} to{opacity:1;transform:none}}
+#letter .bar {height:clamp(40px,5.4vh,50px); padding:0 10px 0 14px; gap:10px; font-size:1rem; font-weight:700; border-bottom:3px solid var(--ink); background:#ffabc1; box-shadow:inset 0 4px #ffdae7;}
+#letter .stripes {flex:1; height:14px; margin:0 4px; background:repeating-linear-gradient(#db7399 0px 2px,#ffd4e1 2px 4px,transparent 4px 6px);}
+#dismiss { height:26px; width:26px; background:#fff1eb; border:2px solid; box-shadow:1px 1px var(--ink); border-radius:4px; position:relative; }
+#dismiss::before {content:""; position:absolute; inset:-9px;}
+#dismiss:active {box-shadow:none; transform:translate(1px,1px)}
+#letter .paper {display:flex;flex-direction:column;align-items:center;padding: clamp(16px,2.8vh,35px) 0 clamp(20px,3.65vh,40px); gap:clamp(9px,1.7vh,22px); box-shadow:inset 0 -5px #f8e0e5,inset -4px 0 #ffebee;}
+#bunny {display:block; width:59%; max-width:min(32vh,256px); cursor:pointer;}
+#sprite { width:100%; height:auto; display:block; animation:bob 2.2s steps(4,end) infinite alternate; }
+@keyframes bob {from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+h1 {font-size:clamp(1.8rem,2.45vw,2.6rem); margin:0; line-height:1.3; letter-spacing:.065em; font-weight:900; text-shadow:2px 2px #ffccdc; }
+#halo i { opacity:0; animation:reveal .55s cubic-bezier(.1,.61,.28,1.28) forwards, pulse 1.4s ease-in-out infinite alternate; }
+@keyframes reveal {from{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)} to {opacity:1;transform:none}}
+@keyframes pulse {from{scale:.9} to{scale:1.08}}
+#dock {
+  flex:none; display:flex; justify-content:center; align-items:center; gap:5px; height:var(--footer); max-width:calc(100vw - 24px);
+  align-self:center; padding:0 11px 0 19px; border-radius:15px; z-index:5; position:relative; background:#fffaf6;
+  box-shadow:3px 4px var(--ink),7px 8px #76558430, inset 0 -4px #eedfea;
+}
+#meter { display:flex; align-items:center; gap:12px; min-width:0;}
+#meter img {width:28px;height:auto; animation:beat 1.4s steps(2) infinite;}
+@keyframes beat {0%,35%,100%{transform:scale(1)}15%{transform:scale(1.13)}}
+.track {display:block; overflow:hidden; background:#ede4f6; width:clamp(85px,11vw,174px); min-width:32px; height:18px; border:2px solid var(--ink); border-radius:4px; box-shadow:inset 0 3px #dcd1ee; }
+#fill {display:block; height:100%; background:repeating-linear-gradient(90deg,#ff85a4 0 9px,#f26390 9px 12px); width:0; box-shadow:inset 0 3px #ffc3d9; }
+.digits { white-space:nowrap; font:bold 1.15rem/1 Consolas,monospace; font-variant-numeric:tabular-nums; }
+.digits b {display:inline-block; text-align:right; min-width:3ch;}
+.slash {padding:0 .25em; color:#967893;}
+.rule {height:51%; width:2px; background:#ddcadf; margin:0 6px 0 10px;}
+#dock button {position:relative; display:grid; place-items:center; width:42px; height:42px; flex-shrink:0; border-radius:8px; }
+#dock button:active { transform:translateY(2px); }
+#dock button[aria-pressed="true"] { color:#c83265; background:#ffdfeb; }
+#dock button:disabled { opacity:.4; cursor:default; }
+.paused #lights i,.paused #sprite,.paused #meter img { animation-play-state:paused !important; }
+#letter { transition:scale .55s ease; }
+.finished #letter {scale:.83;}
+.finished #lights .float-heart {visibility:hidden;}
+@media (max-width:760px) {
+  .finished #letter {scale:.75;}
+  #letter {width:clamp(260px,70vw,326px);}
+  #letter .paper {padding:16px 0 20px;gap:10px;}
+  #letter .bar {height:38px; font-size:.9375rem;}
+  #letter h1 {font-size:1.625rem;}
+  #dismiss {width:23px;height:23px}
+  #dock {padding:0 8px 0 12px;gap:2px;--p:2px; border-radius:12px; width:min(94vw,418px);}
+  #meter {flex:1; gap:8px;}
+  .track {flex:1;height:16px}
+  .digits {font-size:1rem;}
+  #meter img {width:23px}
+  #dock button {width:39px;}
+  .rule {margin:0 3px 0 6px;}
+  #dock button svg {width:22px;}
+}
+@media (max-width:490px), (max-height:635px) {
+  .note .bar {font-size:.8125rem;}
+  .note .bar img {width:16px;}
+}
+@media (max-width:355px) {
+  #meter {gap:5px;} .digits {font-size:.875rem}
+  #dock button {width:35px;} .rule {margin:0 1px 0 3px;}
+}
+@media (max-height:660px) {
+  :root {--gap:7px;--safe:max(9px,env(safe-area-inset-bottom));--footer:48px}
+  #letter {width:min(68vw,295px);}
+  #letter .paper {padding:10px 0 14px;gap:6px;}
+  #letter h1 {font-size:1.45rem;}
+  #bunny {max-width:23vh;}
+  #letter .bar {height:33px;font-size:.9rem}
+  #dismiss {height:22px;width:22px}
+}
+@media (max-height:460px) {
+  #letter {width:min(39vw,230px);}
+  #letter .bar {gap:5px;padding:0 6px;}
+  #letter .paper {padding:8px 0 11px;}
+  #bunny {max-width:29vh;}
+  #letter h1 {font-size:1.15rem;}
+  #dock {--p:2px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {animation:none !important; transition:none !important}
+  #halo i {opacity:1}
+}
+
+#letter h1 span {color:#c02d61;}
+#letter h1 {white-space:nowrap;padding-left:.65em;letter-spacing:.015em;}
+#letter .site-name {font:bold 1.08rem/1 Consolas,monospace;letter-spacing:0;}
+@media (max-height:460px){
+  #letter .site-name {font-size:.83rem;}
+  #letter h1 {font-size:min(1.15rem,4.1vw);}
+}
+#dock #sound {
+  display:flex; gap:6px; justify-content:center; width:auto; padding:0 10px;
+  font-size:.94rem; font-weight:700; color:#a82253; background:#ffe3ed;
+}
+@media (max-width:430px){
+  #dock #sound {padding:0 6px;font-size:.875rem;gap:4px;}
+  #dock #sound svg {width:16px;}
+  #meter {gap:5px;}
+  #dock .rule {margin:0 2px 0 4px;}
+}
+@media (max-width:349px){ #meter .track {display:none;} }
+#dock #sound {overflow:hidden;box-shadow:inset 0 -3px #f7b2c8;}
+#sound::after {content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--played,0%);background:#c83364;}
+#dock #sound.playing {background:#ffc9db;color:#902044;}
+#sound .equalizer {display:none;align-items:center;justify-content:center;width:19px;height:18px;gap:2px;}
+#sound.playing .equalizer {display:flex;}
+#sound.playing svg {display:none;}
+.equalizer i {background:currentColor;width:3px;height:14px;animation:music-bars .6s ease-in-out infinite alternate;}
+.equalizer i:nth-child(2) {animation-delay:-.35s;height:18px;}
+.equalizer i:nth-child(3) {animation-delay:-.19s;height:12px;}
+.equalizer i:nth-child(4) {animation-delay:-.48s;height:16px;}
+@keyframes music-bars {from{transform:scaleY(.24)} to{transform:scaleY(1)}}
+@media(max-width:430px){ #sound .equalizer {width:16px;} }
+
+/* Separate the translating body from the card's pop-in and impact animations. */
+.drifter {position:absolute;left:0;top:0;width:var(--w);height:var(--h);will-change:transform;}
+.drifter .note {animation:pop-note .18s ease-out both;}
+.drifter .note.covered {animation-duration:.12s;}
+.drifter .note .message {padding:0 5px;line-height:1.32;}
+.drifter .note .bar {font-size:var(--text);padding:0 7px;gap:5px;}
+.drifter .note .bar img {width:16px;}
+.drifter .note .bar .close {height:100%;}
+.drifter .note .bar svg {width:14px;}
+.drifter.leaving {pointer-events:none;}
+.drifter.leaving .note {pointer-events:none;animation:leave .26s ease-in both;}
+.paused .drifter .note {animation-play-state:paused;}
+.drifter.hit-x {animation:bounce-x .18s ease-out;}
+.drifter.hit-y {animation:bounce-y .18s ease-out;}
+@keyframes pop-note {from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+@keyframes bounce-x {30%{scale:.94 1.04}65%{scale:1.015 .995}}
+@keyframes bounce-y {30%{scale:1.035 .92}65%{scale:.995 1.02}}
+@media (max-height:400px) and (max-width:540px) {
+  body:not(.wrapped):not(.finished) #letter {width:min(40vw,170px)}
+  body:not(.wrapped):not(.finished) #letter .site-name {font-size:.7rem}
+  body:not(.wrapped):not(.finished) #letter .stripes {display:none}
+  body:not(.wrapped):not(.finished) #letter .paper {padding:5px 0 8px;gap:3px}
+  body:not(.wrapped):not(.finished) #bunny {max-width:16vh}
+}
+
+.wrapped #dock,.wrapped #dismiss {display:none;}
+.wrapped #bunny {pointer-events:none;}
+.wrapped #letter {width:min(88vw,398px);}
+.wrapped #letter .bar::after {content:"♥";color:#aa2b57;font-size:1.5rem;line-height:1;}
+.wrapped #letter .paper {padding:24px 12px 29px;gap:12px;}
+.wrapped #letter h1 {padding:0;font-size:clamp(1.28rem,6.3vw,1.88rem);}
+#gift {display:flex;align-items:center;flex-direction:column;gap:18px;max-width:100%;text-align:center;}
+#dedication {font-size:.96rem;margin:0;color:#774f70;letter-spacing:.035em;}
+#unseal {position:relative;isolation:isolate;font-weight:700;background:#ffb9d0;min-width:182px;
+  min-height:46px;overflow:hidden;padding:8px 17px;border:2px solid var(--ink);border-radius:9px;
+  box-shadow:3px 3px var(--ink),inset 0 -4px #f78cb2,inset 0 4px #ffd7e7;}
+#unseal:disabled {background:#f9e7ee;cursor:progress;box-shadow:3px 3px var(--ink);}
+#unseal:disabled::before {content:"";position:absolute;inset:0;background:#ffc0d6;z-index:-1;
+  transform-origin:left;transform:scaleX(var(--done,0));transition:transform .2s;}
+#unseal:enabled:active {transform:translate(2px,2px);box-shadow:1px 1px var(--ink);}
+#gift a {font-size:.89rem;color:#853c62;text-underline-offset:3px;}
+@media(max-height:480px) {
+  .wrapped #letter .paper {padding:8px 6px 13px;gap:5px;}
+  .wrapped #bunny {max-width:23vh;}
+  #gift {gap:8px;}
+  #unseal {min-height:35px;padding:4px 10px;}
+  .wrapped #letter h1 {font-size:1.12rem;}
+  #dedication {font-size:.88rem;}
+}
+
+@supports not (width:clamp(2px,4vw,40px)) {
+  :root { --safe:12px; --footer:58px; --gap:16px; }
+  #letter { width:310px; max-width:80vw; }
+  #letter .bar {height:40px;}
+  #letter .paper { padding:14px 0 20px; }
+  #letter h1 {font-size:21px;}
+  #dock {max-width:96vw;}
+  .track {width:70px;}
+}
+@supports not (aspect-ratio:1) {
+  .float-heart::before,.pop-heart::before,.star::before,.dot::before,#halo i::before {
+    content:""; display:block; padding-top:100%;
+  }
+}
+</style>
+</head>
+<body class="wrapped">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="lights" aria-hidden="true"></div>
+  <main aria-label="给你的 520 句悄悄话">
+    <div id="field">
+      <div id="stacks" aria-label="彩色小窗"></div>
+      <div id="halo" aria-hidden="true"></div>
+      <article id="letter" class="window">
+        <div class="bar">
+          <span class="mail" aria-hidden="true"></span>
+          <span class="site-name">loveyou</span><span class="stripes"></span>
+          <button id="dismiss" type="button" aria-label="关闭中间的提示" title="关闭这张提示"></button>
+        </div>
+        <div class="paper">
+          <button type="button" id="bunny" disabled aria-label="给小兔一个拥抱" title="抱抱">
+            <canvas id="sprite" width="80" height="54" aria-hidden="true"></canvas>
+          </button>
+          <h1 id="hello">有封信<span>给你</span></h1>
+          <div id="gift">
+            <p id="dedication">把想说的话，藏在一首歌里。</p>
+            <button type="button" id="unseal" disabled>正在准备音乐…</button>
+          </div>
+          <h1 id="greeting" hidden>我<span>想你</span>了！</h1>
+        </div>
+      </article>
+    </div>
+    <div id="dock" role="group" aria-label="动画控制">
+      <div id="meter" role="progressbar" aria-label="已送出的小窗" aria-valuemin="0" aria-valuemax="520" aria-valuenow="1">
+        <img width="28" height="24" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDE0IDEyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1MzJlNTUiIGQ9Ik0yIDBoNHYxaDJWMGg0djFoMXYxaDF2NGgtMXYxaC0xdjFoLTF2MWgtMXYxSDl2MUg4djFINnYtMUg1di0xSDRWOUgzVjhIMlY3SDFWNkgwVjJoMVYxaDFaIi8+CiAgPHBhdGggZmlsbD0iI2U1NDY3NyIgZD0iTTIgMWg0djFoMlYxaDR2MWgxdjRoLTF2MWgtMXYxaC0xdjFIOXYxSDh2MUg2di0xSDVWOUg0VjhIM1Y3SDJWNkgxVjJoMVoiLz4KICA8cGF0aCBmaWxsPSIjZmY4MjliIiBkPSJNMiAxaDR2MWgyVjFoNHY0aC0xdjFoLTF2MUg5djFIOHYxSDVWOEgzVjdIMlY2SDFWMmgxWiIvPgogIDxwYXRoIGZpbGw9IiNmZmYzZTgiIGQ9Ik0zIDJoMnYxSDN2MkgyVjNoMVoiLz4KPC9zdmc+Cg==" alt="">
+        <span class="track"><span id="fill"></span></span>
+        <span class="digits"><b id="count">1</b><span class="slash">/</span>520</span>
+      </div>
+      <span class="rule"></span>
+      <button type="button" id="play" aria-label="暂停" title="暂停"></button>
+      <button type="button" id="replay" aria-label="重播弹窗" title="只重播文字弹窗"></button>
+      <button type="button" id="sound" aria-pressed="false" aria-label="播放蔡依林《说爱你》">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg aria-hidden="true" viewBox="0 0 18 18" width="19" height="19" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M5 3h5V2h5V1h2v12h-1v1h-1v1h-4v-1h-1v-3h1v-1h4V5h-4v1H7v9H6v1H5v1H1v-1H0v-3h1v-1h4Z"/>
+        </svg>
+        说爱你
+      </button>
+    </div>
+    <audio id="recording" src="song.mp3" preload="auto" playsinline></audio>
+    <p id="status" role="status" class="sr"></p>
+  </main>
+  <div id="bursts" aria-hidden="true"></div>
+  <noscript>开启浏览器的 JavaScript，就能看到 520 个小弹窗啦。</noscript>
+<script>
+// All art is drawn on small integer grids so the pixels stay crisp on any screen.
+const art = (() => {
+  const sky = document.querySelector('#sky');
+  const lights = document.querySelector('#lights');
+  const sprite = document.querySelector('#sprite').getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function randomSource(seed) {
+    return () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
+  }
+  function landscape() {
+    const rand = randomSource(520);
+    const scale = Math.max(2, Math.round(Math.min(innerWidth / 420, innerHeight / 248)));
+    const w = sky.width = Math.ceil(innerWidth / scale);
+    const h = sky.height = Math.ceil(innerHeight / scale);
+    const ctx = sky.getContext('2d');
+    const base = Math.min(w * .79, h);
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    ['#91aafb', '#a8caff', '#b9ddff', '#d5ddff', '#ffdaec', '#ffe4d0'].forEach((c,i) => grad.addColorStop(i/5,c));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+    function rect(x,y,width,height,fill) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(Math.round(x),Math.round(y),Math.round(width),Math.round(height));
+    }
+    // Thin, broken cirrus streaks below the high blue sky.
+    for (let i=0; i<75; i++) {
+      const x = rand()*w, y = (rand()*.7+.15)*h, len = rand()*base*.12+3;
+      rect(x,y,len,1,'#fff8fa40');
+      if (i%2) rect(x-len*.2,y+2,len*.67,1,'#fff8fa45');
+    }
+    function bank(cx, bottom, span, rise, colors, flat=false) {
+      const blobs = [];
+      const start = Math.max(0, Math.floor(cx-span*1.4));
+      const end = Math.min(w, Math.ceil(cx+span*1.4));
+      for(let i=0; i<=14; i++) {
+        const k = i/7-1, s = Math.sqrt(1-k*k);
+        const r = Math.min(span*.35,rise*(.09+s*(.21+.25*rand())));
+        const X = cx+k*span, Y = bottom-rise*s*s*(.27+.31*rand());
+        blobs.push([X,Y,Math.max(span*.16, r*1.26),r]);
+        for (let j=0;j<4;j++) {
+          const a = Math.PI * (j+.3+rand()*.6)/4;
+          const p = (.16+rand()*.22)*r;
+          blobs.push([X + r*Math.cos(a),Y-r*.79*Math.sin(a),p*1.16,p]);
+        }
+      }
+      // Paint an illuminated rim and two scalloped levels of shadow on every cloud.
+      function cut(dx,dy,shrink,color,from=0) {
+        const line = new Float32Array(w).fill(bottom);
+        for (const [x,y,rx,ry] of blobs) {
+          const r=rx*shrink, center=x+dx;
+          for(let i=Math.max(start,Math.ceil(center-r)); i<=Math.min(end-1,center+r); i++) {
+            const top = y+dy - ry*shrink*Math.sqrt(Math.max(0,1-((i-center)/r)**2));
+            if (top<line[i]) line[i]=top;
+          }
+        }
+        for(let i=start;i<end;i++) {
+          // Taper the edge into the bank below, even on very tall phone screens.
+          const t = Math.min(1,Math.max(0,(Math.abs(i-cx)/span-.52)/.69));
+          const y = Math.round(Math.max(line[i], bottom-rise*1.12*(1-t*t),from));
+          if (y>=bottom) continue;
+          rect(i,y,1,Math.round(bottom)-y,color);
+        }
+      }
+      const s = rise/40;
+      cut(0,0,1,colors[0]);
+      cut(-1,Math.max(1,s*2),.98,colors[1]);
+      cut(-s*2,s*5,.90,colors[2]);
+      cut(-s*4,s*9,.88,colors[3]);
+      if (!flat) {
+        cut(-s*6,s*17,.81,colors[4]);
+        for(let i=0;i<9;i++) {
+          const x = cx+(rand()-.5)*span*1.6, y = bottom-rand()*.22*rise;
+          rect(x,y,2+rand()*rise*.42,1,colors[3]);
+        }
+      } else {
+        rect(cx-span*1.15,bottom-1,span*2.3,1,colors[1]);
+        rect(cx-span*.63,bottom+1,span*.81,1,colors[2]);
+      }
+    }
+    const far = ['#fffff8','#fff9fa','#f6f0ff','#e3e3ff','#d3d7ff'];
+    const mid = ['#fffcf2','#fff5ef','#ffe3f3','#f3d8fa','#dbccff'];
+    const near = ['#fffbe6','#fff0df','#ffdbe8','#ffc9e7','#e7bff0'];
+    const front = ['#fff6ee','#ffe9ec','#ffd5eb','#f5c2e6','#dcbbf5'];
+    for(const [x,y,r] of [[.03,.17,.085],[.91,.21,.055],[.22,.35,.04],[.74,.12,.025],[.55,.25,.03],[.66,.58,.042],[.33,.57,.047]]) {
+      bank(w*x,h*y,base*r*2.52,base*r,far,true);
+    }
+    for(let i=0;i<w+base*.4;i+=base*.46)
+      bank(i,h*1.04,base*.55,h*(.24+.13*rand()),far);
+    for(const side of [0,1]) {
+      bank(w*side,h*1.06,base*.61,h*(side?.66:.56),mid);
+      bank(w*side,h*1.02,base*.51,h*(side?.43:.5),near);
+    }
+    for(let i=0;i<w+base*.24;i+=base*.29)
+      bank(i,h*1.025,base*.31,h*(.1+rand()*.125),mid);
+    bank(0,h*1.07,base*.41,h*.32,front);
+    bank(w,h*1.045,base*.44,h*.28,front);
+    lights.textContent='';
+    const n = Math.round(Math.min(110, Math.max(38,innerWidth*innerHeight/14500)));
+    for(let i=0;i<n;i++) {
+      const p = document.createElement('i');
+      p.className = i%8===0 ? 'float-heart' : i%4===0 ? 'star' : 'dot';
+      const size = i%8===0 ? 14+7*(i%3) : i%4===0 ? (i%3+2)*5 : rand()>.7 ? 5 : 3;
+      p.style.cssText = 'left:'+rand()*99+'%;top:'+rand()*96+'%;width:'+size+'px;animation-delay:-'+rand()*6+'s;animation-duration:'+(2+rand()*4)+'s';
+      lights.append(p);
+    }
+  }
+  const ink = '#502f54', fur = '#fffaf3', shadow = '#f6dce6', blush = '#ff9fb3';
+  function rabbit(blink=false, hug=false) {
+    const c = sprite;
+    c.clearRect(0,0,80,54);
+    c.save();
+    c.translate(40,hug?-1:0);
+    const box = (x,y,w,h,t) => { c.fillStyle=t; c.fillRect(x,y,w,h); };
+    function oval(x,y,w,h,t,lean=0) {
+      for (let i=-h;i<=h;i++) {
+        const a = Math.round(w*Math.sqrt(1-(i/(h+.25))**2));
+        box(x-a+Math.round(lean*i),y+i,a*2+1,1,t);
+      }
+    }
+    const star = (x,y,t) => {
+      box(x-1,y-3,2,7,t); box(x-3,y-1,6,3,t); box(x-2,y-2,4,5,t); box(x-1,y-1,2,3,'#fff4bf');
+    };
+    star(-26,hug?15:17,'#ffa55b'); star(26,hug?25:27,'#ffac4d');
+    for (const [x,y] of [[31,17],[-33,31],[21,8],[-25,43]]) {
+      box(x-2,y,5,1,'#ee90ae');box(x,y-2,1,5,'#ee90ae');
+    }
+    // Long ears, a little tilt on one, and a soft round head.
+    const ears = [[-8,14,6,12,.18],[8,15,6,11,-.28]];
+    for (const [x,y,w,h,k] of ears) {
+      oval(x,y,w,h,ink,k); oval(x,y,w-2,h-2,fur,k); oval(x,y+2,w-4,h-5,blush,k);
+    }
+    oval(0,42,12,10,ink);oval(0,42,10,8,shadow);
+    oval(0,28,18,13,ink);oval(0,27,17,12,ink);
+    oval(0,28,16,11,shadow); oval(0,27,15,10,fur);
+    oval(0,29,16,8,fur);
+    for(const d of [-1,1]) {
+      box(d<0?-10:4,17,7,3,fur);
+      oval(11*d,31,3,1,blush);
+      if (blink||hug) {
+        box(7*d-2,27,5,2,ink);
+        if (hug) box(7*d-1,26,3,1,ink);
+      } else {
+        oval(7*d,27,1,2,ink);
+        box(7*d,26,1,1,'#fff');
+      }
+      oval(9*d,48,5,4,ink);oval(9*d,48,3,2,fur);
+    }
+    box(-3,30,1,2,ink); box(-2,31,2,1,ink); box(0,30,1,1,ink);
+    box(1,31,2,1,ink); box(3,30,1,2,ink);
+    const heartY=hug?32:34;
+    const heart=[
+      '   #####     #####   ',
+      '  #######   #######  ',
+      ' ##ppppp#####ppppp## ',
+      '##pppppppp#pppppppp##',
+      '##ppwwppppppppppppp##',
+      '##pwwpppppppppppppp##',
+      '##pwppppppppppppppr##',
+      '##ppppppppppppppprr##',
+      ' ##ppppppppppppprr## ',
+      '  ##ppppppppppprr##  ',
+      '   ##ppppppppprr##   ',
+      '    ##ppppppprr##    ',
+      '     ##ppppprr##     ',
+      '      ##ppprr##      ',
+      '       ##prr##       ',
+      '        #####        ',
+      '          #          '
+    ];
+    const palette={'#':ink,p:'#ff6688',w:'#fff1e8',r:'#e3386a'};
+    heart.forEach((row,y)=>[...row].forEach((v,x)=>{if(palette[v])box(x-10,heartY+y,1,1,palette[v])}));
+    for(const d of [-1,1]) {
+      oval(10*d,heartY+7,4,3,ink); oval(10*d,heartY+7,2,1,fur);
+      box(d*10-1,heartY+5,3,1,fur);
+    }
+    c.restore();
+  }
+  function burst(x,y,count=9) {
+    if(reduce.matches || !Element.prototype.animate) return;
+    for (let i=0;i<count;i++) {
+      const p=document.createElement('i');
+      p.className=i%3?'pop-heart':'star';
+      const a=i/count*2*Math.PI, d=48+Math.random()*55;
+      p.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(i%2?14:21)+'px';
+      document.querySelector('#bursts').append(p);
+      const anim=p.animate([
+        {opacity:0,transform:'scale(.4)'},
+        {opacity:1,offset:.16},
+        {opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-50)+'px) scale(1.3)'}
+      ],{duration:650+Math.random()*300,easing:'ease-out'});
+      anim.onfinish=()=>p.remove();
+    }
+  }
+  landscape();
+  rabbit();
+  return {landscape,rabbit,burst,reduce};
+})();
+
+</script>
+<script>
+// This player is used only in the edition packaged with an audio file.
+const loveSong = (() => {
+  'use strict';
+  const button = document.getElementById('sound');
+  const audio = document.getElementById('recording');
+  const status = document.getElementById('status');
+  const title = '蔡依林《说爱你》';
+  let enabled = true;
+  let waitingForTap = true;
+  let hiddenPaused = false;
+  audio.volume = 0.62;
+
+  function render() {
+    const playing = !audio.paused && !audio.ended;
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', (playing ? '暂停' : '播放') + title);
+    button.title = button.getAttribute('aria-label');
+    button.classList.toggle('playing', playing);
+  }
+  function start() {
+    if (!enabled || document.hidden || !audio.paused || !audio.getAttribute('src') ||
+        document.body.classList.contains('wrapped')) return;
+    const request = audio.play();
+    if (request) request.catch(error => {
+      if (error.name === 'NotAllowedError') waitingForTap = true;
+      else if (error.name !== 'AbortError') status.textContent = '歌曲暂时无法播放，请点音乐键重试。';
+      render();
+    });
+  }
+  audio.addEventListener('playing', () => {
+    waitingForTap = false;
+    render();
+  });
+  audio.addEventListener('pause', render);
+  audio.addEventListener('ended', render);
+  audio.addEventListener('timeupdate', () => {
+    button.style.setProperty('--played', (audio.currentTime / audio.duration * 100 || 0) + '%');
+  });
+  button.onclick = () => {
+    enabled = audio.paused || audio.ended;
+    hiddenPaused = false;
+    waitingForTap = false;
+    if (!enabled) audio.pause();
+    else {
+      if (audio.error) audio.load();
+      if (audio.ended) audio.currentTime = 0;
+      start();
+    }
+    render();
+  };
+  document.addEventListener('click', event => {
+    if (waitingForTap && !event.target.closest('#dock') &&
+        !document.body.classList.contains('paused')) start();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !audio.paused) {
+      hiddenPaused = true;
+      audio.pause();
+    } else if (!document.hidden && hiddenPaused) {
+      hiddenPaused = false;
+      start();
+    }
+  });
+  render();
+  return { start };
+})();
+
+function openEnvelope(begin) {
+  const get = id => document.getElementById(id);
+  const button = get('unseal');
+  button.textContent = '♫  拆开这封信';
+  button.disabled = false;
+  button.onclick = () => {
+    document.body.classList.remove('wrapped');
+    get('bunny').disabled = false;
+    get('gift').remove();
+    get('hello').remove();
+    get('greeting').hidden = false;
+    loveSong.start();
+    begin();
+    get('sound').focus({preventScroll:true});
+  };
+}
+
+</script>
+<script>
+// One central letter and 519 notes, shuffled without replacement.
+const messages = {
+  "affection": [
+    "有一句喜欢，想当面说。",
+    "好奇你读到这句时的表情。",
+    "要是能隔着屏幕牵手就好了。",
+    "这只小兔替我跑来抱你啦。",
+    "刚才走了会儿神，想到你了。",
+    "见到你之前，我先偷偷笑了。",
+    "你的名字，念起来就很开心。",
+    "想把今天讲给你，事无巨细。",
+    "听你说“我到啦”会很安心。",
+    "我有空，想听你的长故事。",
+    "你发来的语音，我想再听一遍。",
+    "道过晚安，还是有话想说。",
+    "遇到好玩的事就想点开你的头像。",
+    "有些话打了又删，最后只剩个嗨。",
+    "现在很想听你叫一声我的名字。",
+    "想听你讲个一点也不好笑的笑话。",
+    "你随口说的愿望，我想记下来。",
+    "真想按一下快进，跳到见面的那天。",
+    "见到你，第一件事想先抱抱。",
+    "如果你笑了，这封信就寄对啦。",
+    "今天我有点贪心，想多见你一会儿。",
+    "忙完再回，想你这事儿不急。",
+    "你说到一半的事，我还想听。",
+    "最喜欢听你兴致勃勃地讲喜欢的事。",
+    "我把想说的话藏进了小窗里。",
+    "今天有点安静，适合说悄悄话。",
+    "在心里排练了好多遍，还是会脸红。",
+    "牵手的时候，小指也要勾住。",
+    "光是想到你在看，就有点紧张。",
+    "你在的话，等红灯也不无聊。",
+    "想变成你口袋里的一张小纸条。",
+    "给你一个不用说话的拥抱。",
+    "哪怕只是发呆，也想挨着你。",
+    "喜欢你这件事，我藏得好吗？",
+    "我喜欢你笑到讲不完一句话。",
+    "我想知道，今天谁逗你笑了？",
+    "没什么大事，单纯想叫叫你。",
+    "有你听着，我的话就变多了。",
+    "想跟你在电话里一起犯困。",
+    "你想分享的碎碎念，我都想收下。",
+    "今天的好消息，想和你一起庆祝。",
+    "手心空着，刚好可以给你牵。",
+    "好想学会画你笑起来的样子。",
+    "想到能见你，连出门都轻快了。",
+    "你可以慢慢讲，我不抢着给答案。",
+    "喜欢两个人同时开口，又一起笑。",
+    "哪条消息让你舍不得删呀？",
+    "我想听听你小时候的绰号。",
+    "有件小事想问你，最近在迷什么？",
+    "我有个秘密，离近一点说。",
+    "给你留了个小秘密，见面揭晓。",
+    "让我猜猜，你现在是不是在笑？",
+    "我给这个拥抱多加了三秒。",
+    "好想把“改天见”换成“我到啦”。",
+    "这回换我先说，我很喜欢你。",
+    "世界这么大，偏偏想跟你说早安。",
+    "我连标点都挑了好久，怕不够甜。",
+    "你一出现，打好的腹稿就忘光啦。",
+    "听见好消息，最想先告诉你。",
+    "想留一小段时间，专门用来聊天。",
+    "我喜欢你有自己主意的样子。",
+    "遇事能跟你商量，我就很踏实。",
+    "你不用一直有趣，安静也很可爱。",
+    "一想到你，嘴角就有点不听话。",
+    "如果今天很长，让我陪你走一段。",
+    "想知道你最近收藏了什么表情包。",
+    "你的语气词，我都快学会啦。",
+    "一人说一件今天最离谱的事吧。",
+    "你喜欢被叫全名，还是小名呀？",
+    "关于你的事，我愿意多听一遍。",
+    "替我拍拍身边的位置，先留着。",
+    "最喜欢你突然冒出来的奇思妙想。",
+    "今天这份想念，你签收了吗？",
+    "你不必猜，我就是想见你。",
+    "如果开心有声音，大概是你在笑。",
+    "这一刻，我正认真地惦记着你。",
+    "猜拳输了的人，要先说喜欢。",
+    "想看你拆开一份意外惊喜的样子。",
+    "给你写信的时候，我也在笑。",
+    "图个什么呢？图你看完开心呀。",
+    "比起倒数日子，我更想数你的笑声。",
+    "能在人群里一眼找到你就好了。",
+    "你想独处的时候，我也懂。",
+    "可以偶尔朝我撒撒娇呀。",
+    "就算闹别扭，也记得好好说话。",
+    "刚说完下次见，就开始期待了。",
+    "想把我眼里可爱的你，讲给你听。",
+    "你会先点哪张小窗？我猜粉色。",
+    "眨眨眼，刚刚那颗心是给你的。",
+    "今天这场弹窗雨，只往你这里下。",
+    "请把这句当成一封迷你情书。",
+    "你躲在屏幕那边，我在这边想你。",
+    "不赶时间的话，陪我再待一小会儿。",
+    "这只兔子的心，分量可不轻哦。",
+    "悄悄告诉你，按一下小兔有惊喜。",
+    "想念有点挤，都从窗口冒出来啦。",
+    "我把好多句“在吗”写成了这封信。",
+    "有个位置一直给你留着，在我旁边。",
+    "你愿意讲的糗事，我保证小声笑。",
+    "如果抱抱能存起来，今天先存一个。",
+    "好想跟你同时说出同一句话。",
+    "想记住你说“好呀”时的语气。",
+    "连你的省略号，我也想多看一秒。",
+    "愿意跟我交换今天的好心情吗？",
+    "我想当你分享无聊小事的那个人。",
+    "你看，一个小小的心动也会冒泡。",
+    "这封信没贴邮票，靠想你送到了。",
+    "听说有人在想你。嗯，是我。"
+  ],
+  "everyday": [
+    "多喝水，保持好心情～",
+    "记得吃早餐，爱自己从今天开始！",
+    "梦想成真，期待下次见面！",
+    "早睡早起，烦恼消散！",
+    "今天也要多穿一点哦～",
+    "别熬夜！今天也要早点睡哦～",
+    "今天过得开心嘛～",
+    "每天都要元气满满～",
+    "累了就休息一下，没人会怪你的～",
+    "给自己一个拥抱，你已经很棒啦～",
+    "再小的快乐也值得庆祝！",
+    "闹钟响了，先伸个大懒腰吧",
+    "刚睡醒的迷糊劲儿也很可爱",
+    "今天的发型，枕头有一半功劳",
+    "拖鞋在床边等你上车啦",
+    "刷牙的时候可以哼首歌呀",
+    "镜子里那位，早上好哇！",
+    "煎蛋的边边焦一点，好香呀",
+    "第一口豆浆小心烫嘴哦",
+    "今天想穿哪双袜子呀？",
+    "那件舍不得穿的，今天就穿吧",
+    "出门前给兜里塞颗糖吧",
+    "钥匙、手机，还有耳机，齐啦？",
+    "包里太沉的东西就留在家里吧",
+    "新鞋磨脚的话，旧鞋也很配哦",
+    "出门不用太匆忙，等你多久都行",
+    "电梯里的十秒钟，松松肩吧",
+    "赶不上这班车就不跑啦",
+    "靠窗发呆的时间也很珍贵",
+    "耳机里正放着哪首歌呀？",
+    "愿你上车就有空座呀",
+    "坐车犯困的话，我来帮你看站",
+    "路口等灯，刚好够你发个呆",
+    "走累了就找条长椅歇歇吧",
+    "愿你一路都能碰上绿灯",
+    "上坡慢慢走，喘口气再说",
+    "便利店的关东煮在冒热气呢",
+    "巷口飘来面包香，想给你带一个",
+    "如果碰见小狗，替我打个招呼",
+    "今天有遇到趴在车座上的猫吗？",
+    "买杯喜欢的，吸管别落在柜台啦",
+    "下车前，回头瞧瞧有没有落东西",
+    "但愿排到你时，刚好不用等",
+    "到了就先坐会儿，不急着回消息",
+    "给你隔空拉开一把小椅子",
+    "午饭时间到了，工作先靠边",
+    "今天的菜单里，有你爱吃的吗？",
+    "忙归忙，面可等不了，会坨的",
+    "拌着汤汁的米饭，香不香？",
+    "饭菜还冒着热气的时候最好吃",
+    "最后一只虾，当然是你的呀",
+    "鸡腿最脆的那块皮分给你",
+    "烤红薯流蜜的那头归你啦",
+    "热汤一小口一小口地喝",
+    "蘸料按你喜欢的来就好",
+    "今天要不要给自己加个蛋？",
+    "想吃甜的就点份小蛋糕呀",
+    "吃到刚刚好就行，剩下的我来",
+    "一人份也可以摆得漂漂亮亮",
+    "新口味好吃吗？等你打分！",
+    "不合口味就换一家，别勉强",
+    "把手机放一边，先尝尝这口吧",
+    "开工前先把椅子调舒服呀",
+    "屏幕看久了，看看远处吧",
+    "手指也要下课，动一动呀",
+    "眉头怎么打了个小结呀？",
+    "抬起头来，脖子也想歇歇啦",
+    "坐了好久啦，起来溜达一圈？",
+    "今天的第一件事，挑个顺手的吧",
+    "事情挤成一团，咱们一件件来",
+    "回完这封邮件就去接杯水吧",
+    "文档写到这儿，先存个档呀",
+    "写不下去，可以先空一行",
+    "草稿嘛，乱一点才正常呀",
+    "卡住的那道题，待会儿再理它",
+    "这一页看完了，书签往前挪一格",
+    "做笔记的手酸不酸呀？",
+    "刚学会的东西，讲给我听听吧",
+    "问出心里的疑惑，很有勇气呀",
+    "开会前紧张的话，先慢慢呼口气",
+    "讲到你喜欢的部分，大胆说吧",
+    "忘词了就瞄一眼小抄呀",
+    "第一次做，生疏一点很正常",
+    "不会的地方，咱们一起琢磨",
+    "今天改掉的小错误也算进步",
+    "难啃的部分，你已经啃掉一口啦",
+    "这件事做完，给它打个大大的勾",
+    "认真准备过，就值得我为你鼓掌",
+    "结果还没出来，先别给自己扣分",
+    "没一次做好，也有重来的机会呀",
+    "临时换个主意也没关系",
+    "拿不准时，晚一点答复也行",
+    "说不方便就好，不用编理由呀",
+    "不想接的电话，可以先放一放",
+    "不用为了合群把自己忙坏",
+    "你自己的安排也很重要呀",
+    "下午三点，零食抽屉该营业啦",
+    "饼干掉的碎屑，就当给桌子吃啦",
+    "拆包装时，愿你一撕就开",
+    "酸奶盖上那一口，是不是最香？",
+    "把水果切成小块，边看剧边吃吧",
+    "冰淇淋快化了，先顾它吧！",
+    "第一颗巧克力，奖励今天的耐心",
+    "要是困了，借你一只软绵绵的靠垫",
+    "午睡醒来，不着急马上清醒",
+    "把通知静音十分钟，清净一下吧",
+    "有空白的日程表，看着真舒服",
+    "给喜欢的歌留出完整的三分钟",
+    "涂个歪歪扭扭的小笑脸也挺好",
+    "随手拍的照片，也可以留着呀",
+    "漫画看到哪一话啦？",
+    "什么都没安排的周末也很完美",
+    "今天有没有被哪个笑话逗到呀？",
+    "下班快乐！电脑合上就收工",
+    "到家了，把鞋一甩就能放松啦",
+    "沙发申请接管你接下来的半小时",
+    "外套挂起来，今天的忙碌也挂起来",
+    "洗把脸，清清爽爽做回自己",
+    "换上睡衣，开启小懒虫模式",
+    "洗完澡有条软毛巾就太好啦",
+    "吹好头发再去跟枕头贴贴呀",
+    "给手机充电，顺便给自己放个假",
+    "碗泡一会儿再洗，省点力气",
+    "衣服明天再叠，今晚随它去吧",
+    "收好桌角这一小块就算大功一件",
+    "做家务时，来场客厅演唱会吧",
+    "新换的床单，值得好好打个滚",
+    "枕头翻个面，凉凉的刚刚好",
+    "被子掖好啦，脚丫别跑出来",
+    "睡前把闹钟调好，就放心躺平吧",
+    "有想吐槽的事吗？我听着呢",
+    "只想安静待会儿也好呀",
+    "没力气解释，发个表情就行",
+    "不开心也不用逗我笑呀",
+    "委屈了可以说，不用先讲道理",
+    "说到一半停下来，我也等你",
+    "没整理好心情，也能来找我",
+    "不用每次都说自己没事",
+    "今天扛了不少事吧，辛苦啦",
+    "偶尔偷个懒，我给你打掩护",
+    "那些细小的用心，我有看到呀",
+    "你认真挑东西的样子特别可爱",
+    "忍不住笑出声，就别憋着啦",
+    "有好消息的话，我准备好撒彩带了",
+    "今天最得意的一件事是什么呀？",
+    "明天的待办，今晚先不排练啦",
+    "晚安，做个醒来还会笑的梦"
+  ],
+  "together": [
+    "散个步吧，走到哪儿算哪儿。",
+    "今天过马路，手借我牵一下？",
+    "拐进那条有壁画的小巷看看？",
+    "数数这一路，能遇到几只猫？",
+    "路口猜拳，赢的人选方向。",
+    "逛唱片店，光看封面选一张吧。",
+    "去天桥上看一会儿车流吧。",
+    "这回咱们坐双层巴士的第一排！",
+    "要不要逛逛旧书摊，互挑一本？",
+    "去河边看大爷们下棋呀。",
+    "有轨电车叮当响，咱们坐到底吧。",
+    "咱们去认一认附近的老建筑？",
+    "沿着地铁线，挑一站探险吧。",
+    "逛夜市的时候记得拉紧我呀。",
+    "哪家店的招牌最逗？你当评委。",
+    "咱俩挑条街，给它起个外号。",
+    "回去绕点远路好不好？",
+    "想和你捏两只歪歪扭扭的陶碗。",
+    "来做一对能拼起来的钥匙扣吧。",
+    "手链上要不要串颗小铃铛？",
+    "一起去体验一次吹玻璃吧！",
+    "做个小木凳，你帮我扶稳哦。",
+    "把咱俩的涂鸦印在短袖上吧。",
+    "我想看看你做的第一枚印章。",
+    "试试给彼此的手机壳涂鸦？",
+    "周末找个地方学做银戒指吧。",
+    "你觉得咱俩能织完一条围巾吗？",
+    "要不去玩扎染，拆开才算揭晓！",
+    "给我画个图案，我把它绣出来。",
+    "来挑块布，做只会歪头的小熊。",
+    "去烘焙教室比比谁挤的字好看。",
+    "咱俩设计一张专属的电影票吧。",
+    "拼个小房子，给它装上灯。",
+    "交换一下，给对方的杯子上色。",
+    "下次旅行，去有渡轮的地方吧。",
+    "坐火车时，靠窗的位置归你。",
+    "想从陌生的邮局给你寄张卡片。",
+    "旅行箱上，贴一张你挑的贴纸。",
+    "到一个新城市，先逛菜市场吧。",
+    "你想坐缆车还是坐小火车呀？",
+    "租辆双人单车，看看谁在偷懒。",
+    "地图铺开，你闭眼指个地方。",
+    "行程里留半天，专门用来迷路。",
+    "要不要收集不同城市的车票？",
+    "在海边比赛，谁先找到小贝壳。",
+    "住一回推门就能看见海的房间？",
+    "旅行带个空本子，沿路盖满章。",
+    "把沿途的车站名编成一句话吧。",
+    "咱们买张纸地图试试，不开导航。",
+    "教我一句你家乡的方言吧。",
+    "纪念品就选两枚不同的冰箱贴。",
+    "沙发上的抱枕够搭个城堡吗？",
+    "拼图最后那一块，留给你。",
+    "咱俩来给扫地机器人配旁白吧。",
+    "各画一半，看看最后拼出个啥。",
+    "一起装柜子，你负责看说明书。",
+    "来玩成语接龙，不能偷偷查哦。",
+    "把客厅灯关了，给你演个手影。",
+    "用家里的纸箱造艘飞船吧。",
+    "咱们打一局，输了也不许挠痒。",
+    "来局叠叠乐，手别抖呀！",
+    "今晚的双人游戏，你挑角色。",
+    "在家打气球，不许它落地哦。",
+    "咱俩的纸飞机，哪架飞得更远？",
+    "拿一副扑克牌，盖座小高楼吧。",
+    "躲在毯子里，打着手电读故事吧。",
+    "把两双袜子做成一对手偶吧。",
+    "你画我猜，不许把答案写上去！",
+    "耳机分你一半，刚好到副歌。",
+    "给我听听你最近单曲循环的歌？",
+    "片尾字幕滚完，咱们再走吧。",
+    "去听场小小的现场演出吧。",
+    "你弹两个音，我来接下一句。",
+    "这段电影静音，换咱俩来配音！",
+    "各挑五首歌，凑成一路的歌单。",
+    "跳支舞吧，踩到脚也没关系。",
+    "这首歌太高了，快来救场！",
+    "想听你哼一段小时候的儿歌。",
+    "原版和翻拍版，咱俩先看哪个？",
+    "开场前先猜猜，谁才是凶手。",
+    "有部老动画，想跟你重看一遍。",
+    "你来打拍子，我试试能不能跟上。",
+    "找家露天影院，带上小板凳。",
+    "这次的演唱会，咱俩站前排呀！",
+    "碰到街头乐队，停下来听完吧。",
+    "今天拍照，试试交换手机？",
+    "想拍下你笑得停不下来的样子。",
+    "大头贴最后一格，咱俩扮鬼脸！",
+    "相机倒数三秒，一起跳起来！",
+    "把两个人的影子拍进同一张吧。",
+    "来选一张合照，洗出来夹进书里。",
+    "胶卷还剩一张，拍什么好呢？",
+    "你拍红色，我拍蓝色，回家拼一张。",
+    "给彼此画张只用一笔的肖像吧。",
+    "想看看你镜头里的我长什么样。",
+    "去照相馆拍张复古的黑白照？",
+    "拿两张照片做一对书签吧。",
+    "你举相机，我负责逗你笑。",
+    "来录段只有十秒的无声小电影。",
+    "别删那张糊的，多有意思呀。",
+    "把今天画成四格漫画好不好？",
+    "相册的名字，咱俩一人起一半。",
+    "水族馆里，咱们跟着水母发呆吧。",
+    "第一次溜冰的话，可以扶着我。",
+    "去坐碰碰车吧，我可不会让你！",
+    "攀岩墙顶上见，你敢不敢？",
+    "咱俩一人一桨，看看船往哪儿走。",
+    "博物馆里，哪件宝贝你最喜欢？",
+    "要不要试试跳舞机？我先上！",
+    "你敢不敢陪我坐一次过山车？",
+    "保龄球要是进了沟，就当热身！",
+    "要不去玩密室？我负责尖叫。",
+    "抓娃娃只许试三回，敢打赌吗？",
+    "去看场球，给同一支队伍加油。",
+    "周末去听脱口秀，别坐第一排。",
+    "想找你组队，参加一次寻宝赛。",
+    "一起去蹦床馆，把头发蹦乱吧。",
+    "去游乐场，先坐一圈旋转木马。",
+    "看完展再揭晓，最喜欢哪一幅？",
+    "伸出手来，猜猜我藏了什么？",
+    "约个暗号，碰两下手肘怎么样？",
+    "能借你的肩膀靠一小会儿吗？",
+    "走慢一点，我想跟你踩同一步。",
+    "给你三秒钟，选个今天的昵称。",
+    "笑场的人，得再讲个笑话哦。",
+    "咱们换个口头禅用一天试试？",
+    "想和你比一比，谁的手心更大。",
+    "你伸左手，我伸右手，拼颗心。",
+    "悄悄话得靠近点，听见了吗？",
+    "一人编一句，把故事接下去呀。",
+    "看谁先眨眼，预备，开始！",
+    "我出个谜语，猜对了有个抱抱。",
+    "下次碰面，用哪种姿势击掌？",
+    "快来帮我给这只玩偶起个名。",
+    "当一天彼此的造型师好不好？",
+    "要不要互换一天聊天头像？"
+  ],
+  "scenery": [
+    "玉兰开了，低低那一枝最像你。",
+    "春天好像是从草缝里冒出来的。",
+    "有片花瓣搭了趟顺风车。",
+    "给你挑了片透着光的嫩叶。",
+    "一树樱花里，藏了只小麻雀。",
+    "风一吹，蒲公英就散了队。",
+    "想寄给你一枚四叶草。",
+    "路边的小黄花只开了硬币那么大。",
+    "燕子压低了翅膀，你带伞了吗？",
+    "菜市场也有春天，满筐的青梅。",
+    "等竹笋再长高点，拍给你看。",
+    "刚剪过的青草，隔条街都闻得到。",
+    "蝴蝶也等红灯，翅膀一开一合。",
+    "想把春天拍下来，分你一半。",
+    "帮你占了个有风的树荫。",
+    "夏天的声音，蝉占了大半。",
+    "白云鼓鼓的，好想戳一下。",
+    "想和你在傍晚的操场转一圈。",
+    "太阳一晒，栀子花更香了。",
+    "西瓜最中间那一勺，给你。",
+    "风一来，窗帘就鼓成了船帆。",
+    "你那边也能听见蛙叫吗？",
+    "凉席上有一小格一小格的阳光。",
+    "下雨啦，伞往你那边多偏一点。",
+    "夏夜里最轻的灯，是萤火虫。",
+    "团扇摇一摇，连影子也生了风。",
+    "想把这段风铃声录给你听。",
+    "桂花香总比桂花先到。",
+    "踩到一片脆脆的叶子，好满足。",
+    "满树的银杏叶，像一把把小扇子。",
+    "最红的那片枫叶，留给你当书签。",
+    "抬头看，柿子都红到屋顶啦。",
+    "芦苇荡里的小路，你敢进去吗？",
+    "秋千没人坐，倒是落满了叶子。",
+    "天冷了，想陪你等一炉烤红薯。",
+    "有时候，秋天只差一场雨。",
+    "两只大雁一前一后，慢慢飞远了。",
+    "梧桐叶子好大，能遮住一整张脸。",
+    "第一筐橘子上市啦，挑甜的给你。",
+    "黄昏来早了，影子却拉得好长。",
+    "这朵小雏菊，长在落叶堆里。",
+    "要是下雪了，想先发消息告诉你。",
+    "屋檐下的冰柱，正一滴滴化开。",
+    "冷空气里，说句话就有一团小云。",
+    "谁在雪地里画了颗歪歪的心呀？",
+    "晒过太阳的被子，抱起来像你。",
+    "结了霜的窗户，边上全是小树枝。",
+    "雪球滚过的地方，露出了青草。",
+    "早晨的雾，把楼顶藏起来了。",
+    "一排小爪印，拐进了雪松底下。",
+    "树上的雪落下来时，想替你挡一下。",
+    "雪地里那一点红，原来是梅花呀。",
+    "湖面薄薄的冰，留住了一片叶子。",
+    "真想和你站在路灯下看雪。",
+    "想让你听听雪落在伞上的声音。",
+    "雨打屋檐，像你哼歌时的节拍。",
+    "雨点落进水洼，开出好多小圈。",
+    "看见彩虹了，快分你一截！",
+    "雨后的石板路，会倒映整条街。",
+    "那朵云像不像一只侧躺的小狗？",
+    "玻璃上两滴雨，追着追着就碰面了。",
+    "天放晴啦，给你晾一晾坏心情。",
+    "有道光从云缝里照到了山脚。",
+    "雷声轰隆隆，猫耳朵抖了一下。",
+    "一半晴一半雨，天空好忙呀。",
+    "风把白衬衫的袖子吹得直招手。",
+    "阳台上的薄荷，淋过雨特别香。",
+    "雨停了，大树还在滴滴答答。",
+    "为了拍晚霞给你，差点跑丢拖鞋。",
+    "积水里的蓝天，被小雨靴踩碎了。",
+    "海浪退回去，沙子亮晶晶的。",
+    "小螃蟹横着跑，转眼就不见了。",
+    "这枚粉色贝壳，偷偷装进你口袋。",
+    "沙滩上的脚印，走着走着就浅了。",
+    "那艘船越驶越远，小得像个逗号。",
+    "录一段海浪声，陪你入睡。",
+    "礁石的小水坑里，有一群透明的鱼。",
+    "海鸥不扇翅膀也能飞好久。",
+    "晚霞一来，整片海都变成橘子色。",
+    "海风吹乱头发，我帮你理一理。",
+    "潮水在沙滩上留了一条贝壳线。",
+    "浮标跟着浪，一点头一点头。",
+    "日落以后，灯塔的光才转过来。",
+    "想送你一枚小小的海螺。",
+    "有颗星星比路灯还早亮。",
+    "月亮弯弯的，刚好挂在树梢。",
+    "你看那颗星，亮得像在眨眼。",
+    "飞机划过夜空，一闪一闪的。",
+    "今晚的月光，照到了枕头边。",
+    "云挪开了，快看那一小片银河。",
+    "水面晃了晃，月亮也跟着晃。",
+    "还没天黑，月亮就来报到了。",
+    "流星太快了，只够许一个有关你的愿。",
+    "北斗七星的勺柄，指向哪儿呀？",
+    "想把满月装进信封寄给你。",
+    "想陪你等天空慢慢变亮。",
+    "星星多到数乱了，只好从头再来。",
+    "月亮旁边有一圈浅浅的光。",
+    "隔着这么远，也能看同一个月亮。",
+    "巷口那只橘猫也想听你说晚安。",
+    "有只小狗叼着比自己还长的树枝。",
+    "砖缝里的小花，只有三片花瓣。",
+    "鸽子过马路，居然也走斑马线。",
+    "老墙上的爬山虎，绕开了一扇窗。",
+    "小麻雀洗个澡，溅了同伴一身水。",
+    "电线上有排小鸟，给你留了个空位。",
+    "小鸭子排着队，从桥洞里钻了出来。",
+    "窗台上那盆仙人掌，竟然开花了！",
+    "橱窗的玻璃里，有一整片晚霞。",
+    "泡泡飘到半空，里面装着小小的街。",
+    "松鼠抱着果子，尾巴比身子还蓬松。",
+    "愿回家路上的灯，一直为你亮着。",
+    "等车的时候，看完了一场日落。",
+    "这些小事，真想说给你听。"
+  ],
+  "special": [
+    "第一颗爱心先送你。",
+    "有些话，只想说给你听。",
+    "想听你亲口说今天的趣事。",
+    "这封像素情书，收件人是你。",
+    "借我十秒钟，抱一下。",
+    "你笑起来一定比小兔甜。",
+    "今天也想当你的头号听众。",
+    "想在起雾的玻璃上写下你的名字。",
+    "你的晚安我想留到最后听。",
+    "这趟想念的终点站，是你。",
+    "见面时让我先牵你的手。",
+    "偷偷给你留了一颗最亮的星。",
+    "我的小秘密就是喜欢你。",
+    "这只抱心的小兔，归你啦。"
+  ]
+};
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const TOTAL = 520, STEP = 90;
+  // Each card, including a card behind another, consumes exactly one sentence.
+  function shuffled(items) {
+    const copy=items.slice();
+    for(let i=copy.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  }
+  function makeDeck() {
+    const piles=[messages.affection,messages.everyday,messages.together,messages.scenery].map(shuffled);
+    const specials=shuffled(messages.special);
+    const interval=Math.floor((TOTAL-1)/Math.max(1,specials.length));
+    const frontOrder=[0,1,2,0,3,1];
+    let face=0,nextSpecial=1,issued=0;
+    return front=>{
+      issued++;
+      if(specials.length && ((front && issued>=nextSpecial) || TOTAL-issued===specials.length)) {
+        nextSpecial+=interval;
+        return specials.pop();
+      }
+      // Vary the most readable layer. Draw the rest from the fullest pile.
+      const preferred=front?piles[frontOrder[face++%frontOrder.length]]:null;
+      const pile=(preferred && preferred.length)?preferred:piles.reduce((a,b)=>a.length>b.length?a:b);
+      return pile.pop();
+    };
+  }
+  // The header and paper are two shades of each of the original thirteen colors.
+  const colors = ['lightpink','skyblue','lightgreen','lavender','coral','lightyellow','plum',
+    'bisque','aquamarine','thistle','honeydew','lavenderblush','oldlace'];
+  const paperColors = ['#ffecec', '#e2f2f6', '#e4f9e0', '#f9f7f9', '#ffdfd0', '#fffdf3', '#f7e7f2', '#fff7ec', '#e0fdf0', '#f6eef1', '#fbfdf7', '#fffaf8', '#fffbf4'];
+  const tints = ['#ffabc3','#93d3ff','#a3edbd','#beb2ff','#ffa58f','#ffe381','#e8aaf2',
+    '#ffc996','#83e5d4','#d2b5fa','#b9efa8','#ffaed6','#ffdc9b'];
+  const icons = {
+    close: 'M2 0H5V2H7V4H9V2H11V0H14V3H12V5H10V7H12V9H14V12H11V10H9V8H7V10H5V12H2V9H4V7H6V5H4V3H2Z',
+    pause: 'M3 2h4v12H3zM10 2h4v12h-4z',
+    play: 'M3 1h3v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1h-2v2H8v1H6v1H3z',
+    replay:'M5 1h7v1h2v2h1v2h1v5h-1v2h-2v2h-2v1H5v-1H3v-2H2v-2h3v2h6v-1h1v-2h1V6h-1V4H6v1H5v1h3v2H0V1h2v2h1V2h2z',
+    muted:'M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v1h1v1h1V6h1V5h1v3h-1v1h1v3h-1v-1h-1v-1h-1v1h-1v1h-2V9h1V8h-1z',
+    sound:'M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v1h1v4h-1v1h-2V9h1V7h-1zM12 2h2v1h1v2h1v6h-1v2h-1v1h-2v-2h1v-2h1V6h-1V4h-1Z'
+  };
+  function icon(name,size=23) {
+    return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 16 '+(name==='close'?12:16)+'" shape-rendering="crispEdges"><path fill="currentColor" d="'+icons[name]+'"/></svg>';
+  }
+  document.querySelector('.mail').innerHTML = '<svg width="26" height="20" aria-hidden="true" viewBox="0 0 26 20" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h26v18H0z"/><path fill="#fffaf3" d="M2 3h22v14H2z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M1 3l12 10L25 3M1 17l8-8m16 8-8-8"/><path fill="#fe527e" d="M8 8h4v2h2V8h4v4h-2v2h-2v2h-2v-2h-2v-2H8z"/></svg>';
+  $('dismiss').innerHTML=icon('close',16);
+  $('replay').innerHTML=icon('replay');
+  const field=$('field'), stacks=$('stacks'), letter=$('letter');
+  const reduced=art.reduce;
+  let elapsed=0, count=0, lastTime=0, frame=0;
+  let paused=true, complete=false;
+  function draw(pool,n,excluded=[]) {
+    if(!pool.length) for(let i=0;i<n;i++)pool.push(i);
+    const free=pool.filter(i=>!excluded.includes(i));
+    const choices=free.length?free:pool;
+    const pick=choices[Math.floor(Math.random()*choices.length)];
+    pool.splice(pool.indexOf(pick),1);
+    return pick;
+  }
+  let cars=[], cardW, cardH, arena, goal, cursor=0;
+  let nextMessage, palette=[], hugUntil=0, blinkState='';
+  let lastSpark=-Infinity;
+  const rand = (a,b) => a+Math.random()*(b-a);
+  const sign = () => Math.random()<.5 ? -1 : 1;
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+
+  // Seed only in free space. The lanes disappear as soon as motion starts.
+  function layout() {
+    const w=field.clientWidth,h=field.clientHeight;
+    const small=w<560||h<460, font=w<355?12.5:small?13:w<1080?14:15;
+    cardW=Math.floor(w<560?clamp(w*.39,132,172):clamp(w*.19,small?148:166,252));
+    cardH=small?72:h<620?80:h<820?87:94;
+    const gap=small?12:15, rim=4;
+    const bw=cardW+gap, bh=cardH+gap;
+    const lw=letter.hidden?0:letter.offsetWidth+14, lh=letter.hidden?0:letter.offsetHeight+14;
+    const x=(w-lw)/2, y=(h-lh)/2;
+    const box=field.getBoundingClientRect();
+    arena={left:box.left,top:box.top,w,h,bw,bh,x0:rim+bw/2,x1:w-rim-bw/2,y0:rim+bh/2,y1:h-rim-bh/2,
+      dx:(lw+bw)/2,dy:(lh+bh)/2};
+    stacks.style.cssText='--w:'+cardW+'px;--h:'+cardH+'px;--bar:'+(small?23:28)+'px;--text:'+font+'px';
+    function grid(left,top,width,height) {
+      const cols=Math.floor(width/bw), rows=Math.floor(height/bh), out=[];
+      for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
+        out.push({x:left+(i+.5)*width/cols,y:top+(j+.5)*height/rows});
+      }
+      return out;
+    }
+    const width=w-2*rim,height=h-2*rim;
+    const vertical=[
+      ...grid(rim,rim,width,y-rim),...grid(rim,h-y,width,y-rim),
+      ...grid(rim,y,x-rim,lh),...grid(w-x,y,x-rim,lh)
+    ];
+    const horizontal=[
+      ...grid(rim,rim,x-rim,height),...grid(w-x,rim,x-rim,height),
+      ...grid(x,rim,lw,y-rim),...grid(x,h-y,lw,y-rim)
+    ];
+    const options=shuffled(letter.hidden?grid(rim,rim,width,height):
+      (vertical.length>=horizontal.length?vertical:horizontal));
+    const n=Math.min(14,options.length<=4?options.length:Math.ceil(options.length*(options.length<=8 ? .66 : .53)));
+    const seeds=[];
+    // Give the first few cards some room, even in narrow portrait layouts.
+    while(seeds.length<n) {
+      let best=0, score=-1;
+      options.forEach((p,i)=>{
+        let nearest=Infinity;
+        for(const other of seeds) nearest=Math.min(nearest,((p.x-other.x)/bw)**2+((p.y-other.y)/bh)**2);
+        if(nearest>score){best=i;score=nearest;}
+      });
+      seeds.push(options.splice(best,1)[0]);
+    }
+    const speed=clamp(Math.sqrt(w*h)*.105,45,138);
+    const old=cars;
+    cars=seeds.map((p,i)=>{
+      const c=old[i]||{el:document.createElement('div'),windows:[],capacity:0};
+      const el=c.el;
+      el.className='drifter';
+      if(!el.parentElement)stacks.append(el);
+      return Object.assign(c,{x:p.x,y:p.y, vx:sign()*speed*rand(.68,1.18),vy:sign()*speed*rand(.60,1.08),
+              lastHit:-Infinity,hit:''});
+    });
+    for(const c of old.slice(n)) c.el.remove();
+    cursor=0;
+    // The stack follows a single trajectory, so the front sentence remains readable.
+    goal=reduced.matches?14:clamp(Math.ceil(17/Math.max(1,n)),2,5);
+    renderCars();
+  }
+  function impact(c,axis) {
+    if(elapsed-c.lastHit<185)return;
+    c.lastHit=elapsed;
+    c.hit=axis;
+  }
+  function bounds(c) {
+    const {x0,x1,y0,y1,w,h,dx,dy}=arena;
+    if(c.x<x0||c.x>x1) {
+      c.vx=(c.x<x0?1:-1)*Math.abs(c.vx);
+      c.x=clamp(c.x,x0,x1);impact(c,'x');
+    }
+    if(c.y<y0||c.y>y1) {
+      c.vy=(c.y<y0?1:-1)*Math.abs(c.vy);
+      c.y=clamp(c.y,y0,y1);impact(c,'y');
+    }
+    if(letter.hidden)return;
+    const rx=c.x-w/2,ry=c.y-h/2;
+    const ox=dx-Math.abs(rx),oy=dy-Math.abs(ry);
+    if(ox<=0||oy<=0)return;
+    // A narrow phone may have no navigable space beside the central letter.
+    if(w/2-dx>=x0 && (ox<oy || h/2-dy<y0)) {
+      const side=rx<0?-1:1;
+      c.x=w/2+side*dx;c.vx=side*Math.abs(c.vx);impact(c,'x');
+    } else {
+      const side=ry<0?-1:1;
+      c.y=h/2+side*dy;c.vy=side*Math.abs(c.vy);impact(c,'y');
+    }
+  }
+  function collide(a,b) {
+    const ox=arena.bw-Math.abs(b.x-a.x),oy=arena.bh-Math.abs(b.y-a.y);
+    if(ox<=0||oy<=0)return;
+    // Equal masses exchange only their normal velocities. Keep tangential motion.
+    const axis=ox<oy?'x':'y', v='v'+axis;
+    const normal=b[axis]>=a[axis]?1:-1;
+    const split=(Math.min(ox,oy)+.02)*.5*normal;
+    a[axis]-=split;b[axis]+=split;
+    if((a[v]-b[v])*normal<=0)return;
+    const t=a[v];a[v]=b[v];b[v]=t;
+    impact(a,axis);impact(b,axis);
+    if(elapsed-lastSpark>330) {
+      lastSpark=elapsed;
+      art.burst(arena.left+(a.x+b.x)/2,arena.top+(a.y+b.y)/2,4);
+    }
+  }
+  function move(ms) {
+    if(reduced.matches||ms<=0||!cars.length)return;
+    const seconds=Math.min(ms,70)*.001;
+    const steps=Math.ceil(seconds*100),dt=seconds/steps;
+    for(let i=0;i<steps;i++){
+      for(const c of cars) {
+        if(!c.windows.length)continue;
+        c.x+=c.vx*dt;c.y+=c.vy*dt;bounds(c);
+      }
+      // Resolve simultaneous contacts with the wall or a third card.
+      for(let pass=0;pass<4;pass++) {
+        let touched=false;
+        for(let j=0;j<cars.length;j++) {
+          const a=cars[j]; if(!a.windows.length)continue;
+          for(let k=j+1;k<cars.length;k++) {
+            const b=cars[k];
+            if(!b.windows.length||Math.abs(b.x-a.x)>=arena.bw||Math.abs(b.y-a.y)>=arena.bh)continue;
+            collide(a,b);bounds(a);bounds(b);touched=true;
+          }
+        }
+        if(!touched)break;
+      }
+    }
+    renderCars();
+  }
+  function renderCars() {
+    for(const c of cars) {
+      // Keep translation outside the squash effect, including far from the origin.
+      const x=(c.x-cardW/2).toFixed(2)+'px', y=(c.y-cardH/2).toFixed(2)+'px';
+      if('translate' in c.el.style)c.el.style.translate=x+' '+y;
+      else c.el.style.transform='translate3d('+x+','+y+',0)';
+      if(c.hit && elapsed-c.lastHit>180)c.hit='';
+      const cls='drifter'+(c.hit?' hit-'+c.hit:'');
+      if(c.el.className!==cls)c.el.className=cls;
+    }
+  }
+  function reveal(c) {
+    c.windows.forEach((el,i)=>{
+      const d=reduced.matches?0:Math.min(3,i)*2;
+      el.style.left=-d+'px';el.style.top=-d+'px';el.style.zIndex=20-i;
+      el.classList.toggle('covered',i>0);
+      if(i)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
+      el.tabIndex=i?-1:0;
+    });
+  }
+  function closeOne(c,el) {
+    if(c.windows[0]!==el)return;
+    const r=el.getBoundingClientRect();
+    art.burst(r.left+r.width/2,r.top+r.height/2,5);
+    c.windows.shift();el.remove();reveal(c);
+  }
+  function addWindow() {
+    if(!cars.length){nextMessage(false);return;}
+    const c=cars[cursor++%cars.length];
+    if(c.windows.length>=c.capacity) {
+      c.windows=[];c.el.textContent='';
+    }
+    const depth=c.windows.length;
+    if(!depth)c.capacity=goal+(cursor<=cars.length ? cursor%2 : 0);
+    const message=nextMessage(depth===0);
+    const faces=cars.filter(other=>other.windows.length).map(other=>other.windows[0].tint);
+    const color=depth?Math.floor(rand(0,colors.length)):draw(palette,colors.length,faces);
+    const b=document.createElement('button');
+    b.type='button';b.className='window note';b.tint=color;
+    b.setAttribute('aria-label','关闭提示，'+message);
+    b.style.cssText='--tint:'+tints[color]+';--soft:'+paperColors[color];
+    b.innerHTML='<span class="bar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDE0IDEyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxwYXRoIGZpbGw9IiM1MzJlNTUiIGQ9Ik0yIDBoNHYxaDJWMGg0djFoMXYxaDF2NGgtMXYxaC0xdjFoLTF2MWgtMXYxSDl2MUg4djFINnYtMUg1di0xSDRWOUgzVjhIMlY3SDFWNkgwVjJoMVYxaDFaIi8+CiAgPHBhdGggZmlsbD0iI2U1NDY3NyIgZD0iTTIgMWg0djFoMlYxaDR2MWgxdjRoLTF2MWgtMXYxaC0xdjFIOXYxSDh2MUg2di0xSDVWOUg0VjhIM1Y3SDJWNkgxVjJoMVoiLz4KICA8cGF0aCBmaWxsPSIjZmY4MjliIiBkPSJNMiAxaDR2MWgyVjFoNHY0aC0xdjFoLTF2MUg5djFIOHYxSDVWOEgzVjdIMlY2SDFWMmgxWiIvPgogIDxwYXRoIGZpbGw9IiNmZmYzZTgiIGQ9Ik0zIDJoMnYxSDN2MkgyVjNoMVoiLz4KPC9zdmc+Cg==" alt="">温馨提示<span class="close">'+icon('close',16)+'</span></span><span class="message"><span></span></span>';
+    b.querySelector('.message span').textContent=message;
+    b.addEventListener('click',()=>closeOne(c,b));
+    c.windows.push(b);c.el.append(b);reveal(c);
+  }
+  function progress() {
+    $('count').textContent=count;
+    $('meter').setAttribute('aria-valuenow',count);
+    $('fill').style.width=count/TOTAL*100+'%';
+  }
+  function paintFace(ms) {
+    const state=ms<hugUntil?'hug':ms%3360>3190?'blink':'normal';
+    if(state===blinkState)return;
+    blinkState=state;
+    art.rabbit(state==='blink',state==='hug');
+  }
+  function finale() {
+    $('halo').textContent='';
+    const w=field.clientWidth,h=field.clientHeight;
+    const rw=Math.min(.45*w,.70*h,letter.offsetWidth*1.14);
+    const rh=Math.min(.449*h,rw*1.37,letter.offsetHeight*1.25);
+    // Resample the heart by arc length to keep the icons apart at both tips.
+    const curve=[{x:0,y:-.60*rh,d:0}];
+    function segment(ax,ay,bx,by,cx,cy) {
+      const p=curve[curve.length-1];
+      for(let i=1;i<=80;i++) {
+        const t=i/80,s=1-t,last=curve[curve.length-1];
+        const x=p.x*s**3+rw*(3*s*s*t*ax+3*s*t*t*bx+t**3*cx);
+        const y=p.y*s**3+rh*(3*s*s*t*ay+3*s*t*t*by+t**3*cy);
+        curve.push({x,y,d:last.d+Math.hypot(x-last.x,y-last.y)});
+      }
+    }
+    segment(.40,-1.31,1,-1.03,1,-.45);
+    segment(1,.04,.55,.49,0,1);
+    const length=curve[curve.length-1].d, size=w<600||h<430?14:21;
+    const n=2*Math.round(length/(size*1.85));
+    for(let i=0;i<n;i++) {
+      const at=Math.min(i,n-i)*2/n;
+      const pt=curve.find(k=>k.d>=at*length);
+      const x=i>n/2?-pt.x:pt.x,y=pt.y;
+      const p=document.createElement('i');
+      p.style.cssText='width:'+size+'px;left:'+(w/2+x-size/2)+'px;top:'+(h/2+y-size/2)+'px;--x:'+(-x)+'px;--y:'+(-y)+'px;animation-delay:'+(Math.min(i,n-i)*.036)+'s';
+      $('halo').append(p);
+    }
+  }
+  function label(el,text,shape) {
+    el.setAttribute('aria-label',text);el.title=text;el.innerHTML=icon(shape);
+  }
+  function controls() {
+    document.body.classList.toggle('paused',paused);
+    document.body.classList.toggle('finished',complete);
+    $('play').hidden=complete;
+    label($('play'),paused?'继续弹窗':'暂停弹窗',paused?'play':'pause');
+  }
+  function finish() {
+    complete=true;
+    for(const c of cars) {
+      const el=c.el;
+      el.setAttribute('aria-hidden','true');
+      for(const note of c.windows)note.tabIndex=-1;
+      if(reduced.matches)el.remove();
+      else {el.className='drifter leaving';setTimeout(()=>el.remove(),300);}
+    }
+    cars=[];letter.hidden=false;
+    $('status').textContent='520 句温馨提示已送达';
+    finale();controls();
+  }
+  function tick(time) {
+    if(paused||document.hidden)return;
+    const dt=lastTime?Math.max(0,time-lastTime):0;
+    elapsed+=dt;lastTime=time;
+    paintFace(elapsed);
+    if(!complete) {
+      const target=Math.min(TOTAL,1+Math.floor(elapsed/STEP));
+      if(target!==count) {
+        for(;count<target;count++)addWindow();
+        progress();
+      }
+      move(dt);
+      if(elapsed>=TOTAL*STEP)finish();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function resumeClock() {
+    cancelAnimationFrame(frame);lastTime=0;
+    if(!document.hidden&&!paused)frame=requestAnimationFrame(tick);
+    controls();
+  }
+  // Restart only the deck and motion. The envelope and the music have their own controls.
+  function replay() {
+    stacks.textContent='';$('halo').textContent='';cars=[];
+    $('status').textContent='';
+    count=1;elapsed=0;lastSpark=-Infinity;paused=complete=false;
+    palette=[];nextMessage=makeDeck();hugUntil=0;
+    resumeClock();layout();progress();paintFace(0);
+  }
+  function toggle() {
+    if(complete){replay();return;}
+    paused=!paused;
+    $('status').textContent=paused?'弹窗已暂停':'继续播放弹窗';
+    resumeClock();
+  }
+  $('play').onclick=toggle;
+  $('replay').onclick=replay;
+  $('dismiss').onclick=()=>{
+    letter.hidden=true;
+    const box=field.getBoundingClientRect();
+    art.burst(box.x+box.width/2,box.y+box.height/2);
+  };
+  $('bunny').onclick=()=>{
+    const r=$('bunny').getBoundingClientRect();
+    art.burst(r.x+r.width/2,r.y+r.height*.52,14);
+    hugUntil=elapsed+700;paintFace(elapsed);
+    if(paused)setTimeout(()=>{if(paused){hugUntil=0;paintFace(elapsed)}},700);
+  };
+  document.addEventListener('keydown',e=>{
+    if(document.body.classList.contains('wrapped')||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.code==='Space'&&!(e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible'))) {
+      e.preventDefault();toggle();
+    } else if(e.key==='Escape') {
+      paused=true;complete=false;
+      stacks.textContent='';$('halo').textContent='';letter.hidden=true;
+      cars=[];layout();resumeClock();
+    }
+  });
+  document.addEventListener('visibilitychange',resumeClock);
+  let resizing;
+  function reflow() {
+    cancelAnimationFrame(resizing);
+    resizing=requestAnimationFrame(()=>{
+      art.landscape();
+      if(document.body.classList.contains('wrapped'))return;
+      if(complete)finale();else layout();
+    });
+  }
+  window.addEventListener('resize',reflow);
+  if (reduced.addEventListener) reduced.addEventListener('change',reflow);
+  else if (reduced.addListener) reduced.addListener(reflow);
+  openEnvelope(replay);
+})();
+
+</script>
+</body>
+</html>
